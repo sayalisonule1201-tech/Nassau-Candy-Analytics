@@ -30,16 +30,43 @@ st.markdown(
 @st.cache_data
 def load_data():
 
+    # CSV file is in the same folder as app.py
     file_path = os.path.join(
-        os.path.dirname(__file__),
-        "..",
-        "outputs",
+        os.path.dirname(os.path.abspath(__file__)),
         "Nassau_Candy_Cleaned.csv"
     )
+
+    if not os.path.exists(file_path):
+        raise FileNotFoundError(
+            "Nassau_Candy_Cleaned.csv not found. "
+            "Upload the cleaned CSV into the same GitHub folder as app.py."
+        )
 
     data = pd.read_csv(file_path)
 
     data.columns = data.columns.str.strip().str.lower()
+
+    required_columns = [
+        "order_date",
+        "sales",
+        "units",
+        "gross_profit",
+        "cost",
+        "product_name",
+        "division",
+        "order_id",
+        "region"
+    ]
+
+    missing_columns = [
+        col for col in required_columns
+        if col not in data.columns
+    ]
+
+    if missing_columns:
+        raise ValueError(
+            f"Missing required columns: {missing_columns}"
+        )
 
     data["order_date"] = pd.to_datetime(
         data["order_date"], errors="coerce"
@@ -72,6 +99,10 @@ def load_data():
 
     data["division"] = (
         data["division"].astype(str).str.strip()
+    )
+
+    data["region"] = (
+        data["region"].astype(str).str.strip()
     )
 
     data["gross_margin"] = (
@@ -163,7 +194,6 @@ if isinstance(date_range, (tuple, list)) and len(date_range) == 2:
     ]
 
 if min_margin > 0:
-
     filtered_df = filtered_df[
         filtered_df["gross_margin"] >= min_margin
     ]
@@ -239,7 +269,6 @@ product_analysis["profit_contribution"] = (
 col1, col2 = st.columns(2)
 
 with col1:
-
     top_profit = product_analysis.nlargest(
         10, "gross_profit"
     )
@@ -259,9 +288,7 @@ with col1:
 
     st.plotly_chart(fig, use_container_width=True)
 
-
 with col2:
-
     top_margin = product_analysis.nlargest(
         10, "gross_margin"
     )
@@ -280,7 +307,6 @@ with col2:
     )
 
     st.plotly_chart(fig, use_container_width=True)
-
 
 st.subheader("Product Profitability Details")
 
@@ -315,7 +341,6 @@ division_analysis["gross_margin"] = (
 col1, col2 = st.columns(2)
 
 with col1:
-
     fig = px.bar(
         division_analysis,
         x="division",
@@ -326,9 +351,7 @@ with col1:
 
     st.plotly_chart(fig, use_container_width=True)
 
-
 with col2:
-
     fig = px.bar(
         division_analysis,
         x="division",
@@ -338,7 +361,6 @@ with col2:
     )
 
     st.plotly_chart(fig, use_container_width=True)
-
 
 st.dataframe(
     division_analysis.round(2),
@@ -363,7 +385,6 @@ fig = px.scatter(
 )
 
 st.plotly_chart(fig, use_container_width=True)
-
 
 risk_df = product_analysis.copy()
 
@@ -408,15 +429,12 @@ pareto = product_analysis.sort_values(
 ).copy()
 
 if pareto["gross_profit"].sum() != 0:
-
     pareto["cumulative_profit"] = (
         pareto["gross_profit"].cumsum() /
         pareto["gross_profit"].sum() * 100
     )
-
 else:
     pareto["cumulative_profit"] = 0
-
 
 fig = px.bar(
     pareto,
@@ -445,7 +463,6 @@ fig.update_layout(
 
 st.plotly_chart(fig, use_container_width=True)
 
-
 top3_share = (
     pareto.head(3)["gross_profit"].sum() /
     pareto["gross_profit"].sum() * 100
@@ -460,15 +477,8 @@ top5_share = (
 
 c1, c2 = st.columns(2)
 
-c1.metric(
-    "Top 3 Products Profit Share",
-    f"{top3_share:.2f}%"
-)
-
-c2.metric(
-    "Top 5 Products Profit Share",
-    f"{top5_share:.2f}%"
-)
+c1.metric("Top 3 Products Profit Share", f"{top3_share:.2f}%")
+c2.metric("Top 5 Products Profit Share", f"{top5_share:.2f}%")
 
 
 # ==========================================
@@ -478,37 +488,27 @@ c2.metric(
 st.header("5. Factory Performance")
 
 product_factory = {
-
     "Wonka Bar - Nutty Crunch Surprise": "Lot's O' Nuts",
     "Wonka Bar - Fudge Mallows": "Lot's O' Nuts",
     "Wonka Bar -Scrumdiddlyumptious": "Lot's O' Nuts",
-
     "Wonka Bar - Milk Chocolate": "Wicked Choccy's",
     "Wonka Bar - Triple Dazzle Caramel": "Wicked Choccy's",
-
     "Laffy Taffy": "Sugar Shack",
     "SweeTARTS": "Sugar Shack",
     "Nerds": "Sugar Shack",
     "Fun Dip": "Sugar Shack",
     "Fizzy Lifting Drinks": "Sugar Shack",
-
     "Everlasting Gobstopper": "Secret Factory",
     "Lickable Wallpaper": "Secret Factory",
     "Wonka Gum": "Secret Factory",
-
     "Hair Toffee": "The Other Factory",
     "Kazookles": "The Other Factory"
 }
 
-# Normalize product names before mapping
-
 factory_df = filtered_df.copy()
 
 factory_df["product_key"] = (
-    factory_df["product_name"]
-    .astype(str)
-    .str.strip()
-    .str.casefold()
+    factory_df["product_name"].str.casefold()
 )
 
 factory_mapping = {
@@ -548,7 +548,6 @@ st.dataframe(
     use_container_width=True
 )
 
-
 fig = px.bar(
     factory_analysis,
     x="factory",
@@ -561,13 +560,12 @@ st.plotly_chart(fig, use_container_width=True)
 
 
 # ==========================================
-# 11. FACTORY LOCATIONS MAP - FIXED
+# 11. FACTORY LOCATIONS MAP
 # ==========================================
 
 st.subheader("Factory Locations Map")
 
 factory_locations = pd.DataFrame({
-
     "factory": [
         "Lot's O' Nuts",
         "Wicked Choccy's",
@@ -575,7 +573,6 @@ factory_locations = pd.DataFrame({
         "Secret Factory",
         "The Other Factory"
     ],
-
     "latitude": [
         32.881893,
         32.076176,
@@ -583,7 +580,6 @@ factory_locations = pd.DataFrame({
         41.446333,
         35.1175
     ],
-
     "longitude": [
         -111.768036,
         -81.088371,
@@ -593,29 +589,20 @@ factory_locations = pd.DataFrame({
     ]
 })
 
-# Merge factory data with all five locations
-
 factory_map = factory_locations.merge(
     factory_analysis,
     on="factory",
     how="left"
 )
 
-# FIX: Replace NaN values with zero
-
 numeric_map_cols = [
-    "sales",
-    "gross_profit",
-    "cost",
-    "units",
-    "profit_margin"
+    "sales", "gross_profit", "cost",
+    "units", "profit_margin"
 ]
 
 factory_map[numeric_map_cols] = (
     factory_map[numeric_map_cols].fillna(0)
 )
-
-# Ensure marker sizes are valid
 
 factory_map["marker_size"] = (
     factory_map["sales"].clip(lower=1)
@@ -627,11 +614,8 @@ fig = px.scatter_geo(
     lon="longitude",
     hover_name="factory",
     hover_data=[
-        "sales",
-        "gross_profit",
-        "profit_margin",
-        "latitude",
-        "longitude"
+        "sales", "gross_profit",
+        "profit_margin", "latitude", "longitude"
     ],
     size="marker_size",
     color="profit_margin",
