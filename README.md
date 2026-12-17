@@ -32,6 +32,32 @@ An interactive Data Analytics project focused on analyzing sales performance, pr
 - Factory Performance Analysis
 - Interactive Filters and Visualizations
 
+## 💡 Key Insights
+
+- Identified top-performing products based on sales.
+- Analyzed monthly sales and profit trends.
+- Compared regional and factory-wise performance.
+- Explored product category contribution to overall sales.
+- Examined sales patterns to understand business performance.
+
+## 💼 Business Recommendations
+
+- Focus on high-performing products to improve revenue.
+- Monitor low-performing product categories.
+- Identify regions with growth opportunities.
+- Use monthly trends to support sales planning.
+- Improve business decisions through data-driven insights.
+
+## 🧠 Skills Demonstrated
+
+- Data Cleaning and Preprocessing
+- Exploratory Data Analysis (EDA)
+- Data Visualization
+- Dashboard Development
+- Business Intelligence
+- Analytical Thinking
+- Data Reporting
+
 ## 📁 Project Files
 
 - `app.py` – Streamlit dashboard application
@@ -39,12 +65,16 @@ An interactive Data Analytics project focused on analyzing sales performance, pr
 - `Nassau_Candy_Cleaned.csv` – Cleaned dataset
 - `Nassau_Candy(5).pbix` – Interactive Power BI Dashboard
 
-## 🎯 Objective
+## 🎯 Project Objective
 
 To transform raw sales data into meaningful business insights and help understand sales trends, product performance, and regional profitability.
 
+## 📌 Project Status
+
+**Completed** – Interactive dashboards developed using Streamlit and Power BI.
+
 ## 👩‍💻 Developed By
 
-Sayali Sonule
+**Sayali Sonule**
 
-**Data Analytics Project**
+Data Analytics Project
