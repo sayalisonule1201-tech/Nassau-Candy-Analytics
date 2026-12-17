@@ -103,6 +103,28 @@ python -m streamlit run app.py
 
 The dashboard will open in your default web browser.
 
+
+
+# 🍫 Nassau Candy Profitability Dashboard
+
+An interactive Data Analytics project built using Python, Pandas, Plotly and Streamlit.
+
+## 🚀 Live Demo
+
+[Click Here to View Live Dashboard](https://sayali-candy-2026.streamlit.app/)
+
+## 📊 Project Features
+
+- Business Overview
+- Product Profitability Analysis
+- Division Performance
+- Regional Performance
+- Monthly Business Trends
+- Factory Performance
+- Interactive Filters
+- Downloadable Reports
+
+
 ## Conclusion
 This project transforms raw sales data into meaningful business insights. It helps identify profitable products, evaluate division performance, and support better pricing and cost management decisions.
 
