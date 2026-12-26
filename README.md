@@ -9,7 +9,7 @@ An interactive Data Analytics project focused on analyzing sales performance, pr
 
 ### Power BI Dashboard
 
-📊 [Download Power BI Dashboard (.pbix)](./Nassau.pbix)
+📊 📊 [Download Power BI Dashboard (.pbix)](https://github.com/sayalisonule1201-tech/Nassau-Candy-Analytics/raw/refs/heads/main/Nassau.pbix)
 
 *Download the `.pbix` file and open it using Power BI Desktop.*
 
