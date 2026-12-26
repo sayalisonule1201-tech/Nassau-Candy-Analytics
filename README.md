@@ -7,8 +7,9 @@ An interactive Data Analytics project focused on analyzing sales performance, pr
 **Streamlit Dashboard:**  
 [Open Live Streamlit Dashboard](https://sayali-candy-2026.streamlit.app/)
 
-**Power BI Dashboard:**  
-[Download Power BI Dashboard](https://github.com/sayalisonule1201-tech/Nassau-Candy-Analytics/blob/main/Nassau_Candy%285%29.pbix)
+### Power BI Dashboard
+
+📊 [Download Power BI Dashboard (.pbix)](https://github.com/sayalisonule1201-tech/Nassau-Candy-Analytics/raw/main/Nassau.pbix)
 
 *Download the `.pbix` file and open it using Power BI Desktop.*
 
